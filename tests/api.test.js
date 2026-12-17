@@ -31,7 +31,7 @@ test("persistent memory is compact and keeps last 4 short messages", () => {
   const input = Array.from({ length: 8 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", text: "x".repeat(300) + i }));
   const result = persistentHistory(input);
   assert.equal(result.length, 4);
-  assert.ok(result.every(item => item.text.length <= 180));
+  assert.ok(result.every(item => item.text.length <= 60));
 });
 
 test("GET health check returns an ok response", async () => {
