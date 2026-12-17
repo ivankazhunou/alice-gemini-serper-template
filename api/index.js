@@ -17,8 +17,8 @@ const SYSTEM_PROMPT = [
 
 function fitAliceText(value) {
   const text = String(value ?? "")
-    .replace(/[\\r\\n\\t]+/g, " ")
-    .replace(/\\s{2,}/g, " ")
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s{2,}/g, " ")
     .trim();
   if (text.length <= MAX_ALICE_TEXT) return text || "Не удалось подготовить ответ.";
   const candidate = text.slice(0, MAX_ALICE_TEXT - 1);
