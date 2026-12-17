@@ -104,7 +104,7 @@ test("POST sends OpenRouter request and returns updated Alice memory", async () 
     assert.equal(requestBody.messages.at(-1).content, "Скажи тест");
     assert.equal(payload.response.text, "Тестовый ответ.");
     assert.equal(payload.user_state_update.history.at(-1).text, "Тестовый ответ.");
-    assert.equal(payload.session_state.history.length, 2);
+    assert.equal(payload.session_state.history.length, 3);
   } finally {
     globalThis.fetch = oldFetch;
     if (oldKey === undefined) delete process.env.OPENROUTER_API_KEY;
